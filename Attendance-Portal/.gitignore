@@ -1,0 +1,9 @@
+node_modules/
+.venv
+images
+LICENSE
+.vscode
+Py-Scripts/mip_env
+__pycache__
+views.zip
+data

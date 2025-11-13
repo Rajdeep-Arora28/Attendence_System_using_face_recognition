@@ -1,0 +1,409 @@
+<head>
+<!-- Injected by Assistant: Professional Theme -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ======= Modern Professional Theme (White + Beige background, Navy navbar) ======= */
+:root{
+  --bg:#faf8f4;
+  --bg-2:#ffffff;
+  --nav:#0b2a5b;
+  --nav-contrast:#e9eef7;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --accent:#0b2a5b;
+  --accent-2:#123c7b;
+  --border:#e5e7eb;
+  --ring:#c7d2fe;
+  --success:#0ea5e9;
+  --danger:#ef4444;
+  --warning:#f59e0b;
+  --radius:14px;
+  --shadow: 0 10px 30px rgba(2, 6, 23, .08);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  color:var(--text);
+  background:
+    radial-gradient(1200px 600px at -10% -10%, #ffffff 0%, transparent 60%),
+    radial-gradient(1000px 500px at 110% -20%, #ffffff 0%, transparent 60%),
+    var(--bg);
+  line-height:1.55;
+}
+
+/* Typography */
+h1,h2,h3,h4,h5,h6{margin:0 0 .6rem 0; line-height:1.2; font-weight:700; letter-spacing:.2px}
+h1{font-size:clamp(2rem, 2.6vw, 2.6rem)}
+h2{font-size:clamp(1.6rem, 2.2vw, 2.2rem)}
+h3{font-size:clamp(1.3rem, 1.8vw, 1.8rem)}
+p{margin:.5rem 0 1rem 0; color:var(--text)}
+small,.muted{color:var(--muted)}
+
+/* Layout helpers */
+.container{
+  width:min(1100px, 92vw);
+  margin-inline:auto;
+  padding: clamp(16px, 2vw, 24px);
+}
+.section{margin: 24px 0}
+.card{
+  background:var(--bg-2);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding: clamp(16px, 2.2vw, 24px);
+}
+
+/* Navbar */
+nav, .navbar, header[role="banner"]{
+  background:var(--nav);
+  color:white;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  position:sticky; top:0; z-index:1000;
+}
+nav .container, .navbar .container, header[role="banner"] .container{
+  display:flex; align-items:center; gap:16px; min-height:64px; justify-content:space-between;
+}
+nav a, .navbar a, header[role="banner"] a{ color:white; text-decoration:none; opacity:.95 }
+nav a:hover, .navbar a:hover, header[role="banner"] a:hover{ opacity:1; text-decoration:underline }
+.brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px}
+.nav-links{display:flex; gap:18px; align-items:center}
+.nav-actions{display:flex; gap:10px; align-items:center}
+
+/* Buttons */
+button,.btn,input[type=submit],.button{
+  appearance:none; border:none; cursor:pointer;
+  background:var(--accent);
+  color:white; font-weight:600;
+  padding:.7rem 1rem;
+  border-radius:12px;
+  transition: transform .05s ease, box-shadow .2s ease, background .2s ease;
+  box-shadow: 0 6px 18px rgba(11,42,91,.15);
+}
+button:hover,.btn:hover,input[type=submit]:hover,.button:hover{ background:var(--accent-2) }
+button:active,.btn:active,input[type=submit]:active,.button:active{ transform: translateY(1px) }
+.btn-outline{
+  background:transparent; color:var(--accent);
+  border:1.5px solid var(--accent);
+  box-shadow:none;
+}
+.btn-outline:hover{ background:rgba(11,42,91,.06) }
+
+/* Forms */
+label{display:block; font-weight:600; margin:8px 0 6px}
+input,select,textarea{
+  width:100%; padding:.7rem .9rem; border-radius:12px;
+  border:1px solid var(--border); background:#fff; color:var(--text);
+  outline:none; transition: box-shadow .2s ease, border-color .2s ease;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--accent); box-shadow:0 0 0 4px var(--ring);
+}
+
+/* Tables */
+table{ width:100%; border-collapse: collapse; background:#fff; border-radius:12px; overflow:hidden; box-shadow:var(--shadow) }
+thead th{
+  text-align:left; padding:14px; background: #f3f6fb; color:#0b2a5b; border-bottom:1px solid var(--border); font-weight:700;
+}
+tbody td{ padding:12px 14px; border-bottom:1px solid var(--border) }
+tbody tr:hover{ background:#fafcff }
+tfoot td{ padding:12px 14px; background:#f9fafb; font-weight:600 }
+
+/* Links */
+a{ color:#0b2a5b; text-decoration:none }
+a:hover{ text-decoration:underline }
+
+/* Alerts */
+.alert{ padding:12px 16px; border-radius:12px; border:1px solid var(--border) }
+.alert.info{ background:#f0f7ff }
+.alert.success{ background:#ebfffb }
+.alert.warn{ background:#fff8e6 }
+.alert.danger{ background:#fff1f2 }
+
+/* Footer */
+footer{
+  margin-top:40px; padding:24px 0;
+  color:var(--muted); border-top:1px solid var(--border);
+}
+
+/* Subtle animations */
+.fade-in{ animation:fade-in .4s ease both }
+@keyframes fade-in{ from{opacity:0; transform: translateY(4px)} to{opacity:1; transform:none} }
+
+/* Utility */
+.grid{ display:grid; gap:16px }
+.grid-2{ grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.grid-3{ grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.center{ display:grid; place-items:center }
+.max-w-prose{ max-width: 68ch }
+.shadow{ box-shadow: var(--shadow) }
+.rounded{ border-radius: var(--radius) }
+.bg-white{ background:#fff }
+.bg-card{ background:var(--bg-2) }
+.text-muted{ color:var(--muted) }
+
+/* Ensure existing IDs and classes keep working—this stylesheet avoids renaming anything */
+</style>
+</head>
+{{> teacher-sidenav title="Classes"}}
+
+<!-- Main content -->
+<div class="main-content" id="panel">
+    <!-- Topnav -->
+    <div class="container-fluid py-3 bg-primary " style="border-bottom:0.0625rem solid #e9ecef33 !important;">
+        <div class="row align-items-center">
+            <div class="col text-center text-sm-left">
+                <h5 style="font-family:'Lobster', cursive;" class="h2 text-white d-inline-block mb-0 custom-heading">
+                    Classrooms</h5>
+            </div>
+            <div class="col-right mr-3 d-none d-sm-block">
+                <div class="media align-items-center">
+                    <div class="media-body  ml-2">
+                        <h4 class="mb-0  " style="color: white;font-family:'Lobster', cursive;">Welcome
+                            <b>{{this.user.name}}</b>
+                        </h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header -->
+    <div class="header bg-primary pb-3">
+        <div class="container-fluid">
+            <div class="header-body">
+                <div class="row align-items-center py-4">
+                    <div class="col-sm-auto">
+                        <nav aria-label="breadcrumb" class="">
+                            <ol class="breadcrumb breadcrumb-links breadcrumb-dark p-2 bg-white">
+                                <li class="breadcrumb-item"><a href="/"><i class="fas fa-home"></i></a></li>
+                                <li class="breadcrumb-item"><a href="/user/dashboard">Dashboard</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">Classrooms</li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <div class="col-auto ml-sm-auto" style="margin-bottom: 1rem;">
+                        <a href="/classroom/create-class" class="btn btn-sm btn-neutral p-2"> <i
+                                class="fas fa-plus text-primary mr-1"></i>
+                            Create New Classroom</a>
+                    </div>
+                </div>
+
+                <!-- Card stats -->
+                <div class="row">
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card card-stats">
+                            <!-- Card body -->
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col">
+                                        <h5 class="card-title text-uppercase text-muted mb-0">Total Classrooms</h5>
+                                        <span class="h2 font-weight-bold mb-0">{{totClass}}</span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="icon icon-shape bg-gradient-red text-white rounded-circle shadow">
+                                            <i class="ni ni-active-40"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card card-stats">
+                            <!-- Card body -->
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col">
+                                        <h5 class="card-title text-uppercase text-muted mb-0">Total Students Enrolled
+                                        </h5>
+                                        <span class="h2 font-weight-bold mb-0">{{totStu}}</span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div
+                                            class="icon icon-shape bg-gradient-orange text-white rounded-circle shadow">
+                                            <i class="ni ni-chart-pie-35"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card card-stats">
+                            <!-- Card body -->
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col">
+                                        <h5 class="card-title text-uppercase text-muted mb-0">Total Lectures by
+                                            {{this.user.name}}
+                                        </h5>
+                                        <span class="h2 font-weight-bold mb-0">{{totLec}}</span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="icon icon-shape bg-gradient-green text-white rounded-circle shadow">
+                                            <i class="ni ni-money-coins"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card card-stats">
+                            <!-- Card body -->
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col">
+                                        <h5 class="card-title text-uppercase text-muted mb-0">Attendance in
+                                            {{this.user.name}}'s class</h5>
+                                        <span class="h2 font-weight-bold mb-0">{{avgPercent}}%</span>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="icon icon-shape bg-gradient-info text-white rounded-circle shadow">
+                                            <i class="ni ni-chart-bar-32"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Page content -->
+    <div class="container-fluid">
+        <div class="row ">
+            {{#each classrooms as |class i|}}
+            <div class="col-xl-4 mt--2">
+                <div class="card">
+                    <div id="cardHead" class="card-header border-0 {{class.colour}}">
+                        <div class="row align-items-center">
+                            <div class="col">
+                                <h3 class="mb-1">{{class.name}}</h3>
+                            </div>
+                            <div class="col text-right">
+                                <a href="/classroom/class-details/{{class._id}}"
+                                    class="btn btn-sm btn-primary mb-1 mr-auto ">See
+                                    all</a>
+
+                                <a href="/classroom/teacher-classroom/delete/{{class._id}}"
+                                    class="btn btn-sm btn-danger mb-1 mr-auto">Delete</a>
+
+                                <button data-toggle="modal" data-target="#editClassModal{{i}}" type="button"
+                                    class="btn btn-sm btn-light mb-1 mr-auto"><i
+                                        class="ni ni-settings-gear-65"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-items-center table-flush">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Lectures</th>
+                                    <th scope="col">
+                                        <div style="padding-left: 50px;">Attendance</div>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{#maxItems 2 studentDetails}}
+                                <tr>
+                                    <th scope="row">{{name}}</th>
+                                    <td>
+                                        <div style="padding-left: 25px;">{{counts}}</div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="mr-2">{{percent}}%</span>
+                                            <div>
+                                                <div class="progress">
+                                                    <div class="progress-bar bg-gradient-danger" role="progressbar"
+                                                        aria-valuenow="{{percent}}" aria-valuemin="0"
+                                                        aria-valuemax="100" style="width: {{percent}}%;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {{/maxItems}}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="editClassModal{{i}}" tabindex="-1" role="dialog"
+                aria-labelledby="editClassModal" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 class="" id="exampleModalLabel" style="font-family:'Lobster', cursive;color:#5e72e4;">
+                                Change your class details</h2>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <form method="POST" action="/classroom/teacher-classroom/edit/{{class._id}}">
+
+
+                                <div class="form-group">
+                                    <div class="input-group input-group-merge input-group-alternative mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="ni ni-hat-3"></i></span>
+                                        </div>
+                                        <input value="{{class.name}}" class="form-control" name="name"
+                                            placeholder="Name" type="text" style="{{#if class.name}}{{/if}}">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="input-group input-group-merge input-group-alternative">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="ni ni-books"></i></span>
+                                        </div>
+                                        <input value="{{class.description}}" class="form-control" name="description"
+                                            placeholder="Description" type="textarea"
+                                            style="{{#if class.description}}{{/if}}">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <select name="colour">
+                                        <option value="bg-gradient-red">Red</option>
+                                        <option value="bg-gradient-green">Green</option>
+                                        <option value="bg-gradient-cyan">Cyan</option>
+                                        <option value="bg-gradient-purple">Purple</option>
+                                        <option value="bg-gradient-yellow">Yellow</option>
+                                        <option value="bg-gradient-orange">Orange</option>
+                                        <option value="bg-gradient-gray">Gray</option>
+                                        <option value="bg-gradient-pink">Pink</option>
+                                        <option value="bg-gradient-teal">Teal</option>
+                                        <option value="bg-gradient-white">White</option>
+
+                                    </select>
+                                </div>
+
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-primary mt-4">Submit</button>
+                                </div>
+
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{/each}}
+        </div>
+    </div>
+</div>

@@ -1,0 +1,424 @@
+<head>
+<!-- Injected by Assistant: Professional Theme -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ======= Modern Professional Theme (White + Beige background, Navy navbar) ======= */
+:root{
+  --bg:#faf8f4;
+  --bg-2:#ffffff;
+  --nav:#0b2a5b;
+  --nav-contrast:#e9eef7;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --accent:#0b2a5b;
+  --accent-2:#123c7b;
+  --border:#e5e7eb;
+  --ring:#c7d2fe;
+  --success:#0ea5e9;
+  --danger:#ef4444;
+  --warning:#f59e0b;
+  --radius:14px;
+  --shadow: 0 10px 30px rgba(2, 6, 23, .08);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  color:var(--text);
+  background:
+    radial-gradient(1200px 600px at -10% -10%, #ffffff 0%, transparent 60%),
+    radial-gradient(1000px 500px at 110% -20%, #ffffff 0%, transparent 60%),
+    var(--bg);
+  line-height:1.55;
+}
+
+/* Typography */
+h1,h2,h3,h4,h5,h6{margin:0 0 .6rem 0; line-height:1.2; font-weight:700; letter-spacing:.2px}
+h1{font-size:clamp(2rem, 2.6vw, 2.6rem)}
+h2{font-size:clamp(1.6rem, 2.2vw, 2.2rem)}
+h3{font-size:clamp(1.3rem, 1.8vw, 1.8rem)}
+p{margin:.5rem 0 1rem 0; color:var(--text)}
+small,.muted{color:var(--muted)}
+
+/* Layout helpers */
+.container{
+  width:min(1100px, 92vw);
+  margin-inline:auto;
+  padding: clamp(16px, 2vw, 24px);
+}
+.section{margin: 24px 0}
+.card{
+  background:var(--bg-2);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding: clamp(16px, 2.2vw, 24px);
+}
+
+/* Navbar */
+nav, .navbar, header[role="banner"]{
+  background:var(--nav);
+  color:white;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  position:sticky; top:0; z-index:1000;
+}
+nav .container, .navbar .container, header[role="banner"] .container{
+  display:flex; align-items:center; gap:16px; min-height:64px; justify-content:space-between;
+}
+nav a, .navbar a, header[role="banner"] a{ color:white; text-decoration:none; opacity:.95 }
+nav a:hover, .navbar a:hover, header[role="banner"] a:hover{ opacity:1; text-decoration:underline }
+.brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px}
+.nav-links{display:flex; gap:18px; align-items:center}
+.nav-actions{display:flex; gap:10px; align-items:center}
+
+/* Buttons */
+button,.btn,input[type=submit],.button{
+  appearance:none; border:none; cursor:pointer;
+  background:var(--accent);
+  color:white; font-weight:600;
+  padding:.7rem 1rem;
+  border-radius:12px;
+  transition: transform .05s ease, box-shadow .2s ease, background .2s ease;
+  box-shadow: 0 6px 18px rgba(11,42,91,.15);
+}
+button:hover,.btn:hover,input[type=submit]:hover,.button:hover{ background:var(--accent-2) }
+button:active,.btn:active,input[type=submit]:active,.button:active{ transform: translateY(1px) }
+.btn-outline{
+  background:transparent; color:var(--accent);
+  border:1.5px solid var(--accent);
+  box-shadow:none;
+}
+.btn-outline:hover{ background:rgba(11,42,91,.06) }
+
+/* Forms */
+label{display:block; font-weight:600; margin:8px 0 6px}
+input,select,textarea{
+  width:100%; padding:.7rem .9rem; border-radius:12px;
+  border:1px solid var(--border); background:#fff; color:var(--text);
+  outline:none; transition: box-shadow .2s ease, border-color .2s ease;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--accent); box-shadow:0 0 0 4px var(--ring);
+}
+
+/* Tables */
+table{ width:100%; border-collapse: collapse; background:#fff; border-radius:12px; overflow:hidden; box-shadow:var(--shadow) }
+thead th{
+  text-align:left; padding:14px; background: #f3f6fb; color:#0b2a5b; border-bottom:1px solid var(--border); font-weight:700;
+}
+tbody td{ padding:12px 14px; border-bottom:1px solid var(--border) }
+tbody tr:hover{ background:#fafcff }
+tfoot td{ padding:12px 14px; background:#f9fafb; font-weight:600 }
+
+/* Links */
+a{ color:#0b2a5b; text-decoration:none }
+a:hover{ text-decoration:underline }
+
+/* Alerts */
+.alert{ padding:12px 16px; border-radius:12px; border:1px solid var(--border) }
+.alert.info{ background:#f0f7ff }
+.alert.success{ background:#ebfffb }
+.alert.warn{ background:#fff8e6 }
+.alert.danger{ background:#fff1f2 }
+
+/* Footer */
+footer{
+  margin-top:40px; padding:24px 0;
+  color:var(--muted); border-top:1px solid var(--border);
+}
+
+/* Subtle animations */
+.fade-in{ animation:fade-in .4s ease both }
+@keyframes fade-in{ from{opacity:0; transform: translateY(4px)} to{opacity:1; transform:none} }
+
+/* Utility */
+.grid{ display:grid; gap:16px }
+.grid-2{ grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.grid-3{ grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.center{ display:grid; place-items:center }
+.max-w-prose{ max-width: 68ch }
+.shadow{ box-shadow: var(--shadow) }
+.rounded{ border-radius: var(--radius) }
+.bg-white{ background:#fff }
+.bg-card{ background:var(--bg-2) }
+.text-muted{ color:var(--muted) }
+
+/* Ensure existing IDs and classes keep working—this stylesheet avoids renaming anything */
+</style>
+</head>
+{{> header}}
+
+
+
+<div class="wrapper">
+  <!-- Header -->
+  <div class="header bg-gradient-primary py-7 py-lg-8 pt-lg-9">
+    <div class="container">
+      <div class="header-body text-center mb-7">
+        <div class="row justify-content-center">
+          <div class="col-xl-5 col-lg-6 col-md-8 px-5">
+            <h1 class="text-white">Take a look at your profile!</h1>
+            <p class="text-lead text-white">A short descrption of your account.</p>
+            {{#if success}}
+            <div class="alert alert-success fade show " role="alert">
+              <span class="alert-icon"><i class="ni ni-like-2"></i></span>
+              <span class="alert-text mr-2"><strong>Successfully updated!</strong>
+              </span>
+              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <br>
+            {{/if}}
+
+            {{#if msg}}
+            <div class="alert alert-danger">
+              {{msg}}
+            </div>
+            {{/if}}
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <div class="separator separator-bottom separator-skew zindex-100">
+      <svg x="0" y="0" viewBox="0 0 2560 100" preserveAspectRatio="none" version="1.1"
+        xmlns="http://www.w3.org/2000/svg">
+        <polygon class="fill-default" points="2560 0 2560 100 0 100"></polygon>
+      </svg>
+    </div>
+  </div>
+
+  <div class="container mt--8 pb-5">
+    <div class="row justify-content-center" style="margin-top: 300px;">
+      <div class="card card-profile shadow mt--300">
+        <div class="px-4">
+          <div class="row justify-content-center">
+            <div class="col-lg-3 order-lg-2">
+              <div class="card-profile-image">
+                <button type="button" data-toggle="modal" data-target="#profilePhotoModal">
+                  <img src="/assets/uploads/{{this.user.rollnumber}}.jpg" class="rounded-circle">
+                </button>
+              </div>
+            </div>
+            <div class="col-lg-4 order-lg-3 text-lg-right align-self-lg-center">
+              <div class="card-profile-actions py-4 mt-lg-0">
+                <a href="/classroom/userClasses" class="btn btn-sm btn-info  mr-4">Classes</a>
+                <div style="padding-top: 10px;"></div>
+                <a href="/user/logout" class="btn btn-sm btn-default  mr-4">Logout</a>
+                <div style="padding-top: 10px;"></div>
+                <button type="button" class="btn btn-sm btn-danger mb-1 mr-4" data-toggle="modal"
+                  data-target="#deleteProfileModal">
+                  Delete
+                </button>
+              </div>
+            </div>
+            <div class="col-lg-4 order-lg-1">
+              <div class="card-profile-stats d-flex justify-content-center">
+                <div>
+                  {{#ifCond attendance '==' -1}}
+                  <span class="description">Not in any class</span>
+                  {{else}}
+                  <span class="heading">{{attendance}}%</span>
+                  <span class="description">Attendance</span>
+                  {{/ifCond}}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-center mt-5">
+
+
+            <div><span>
+                <h3>{{this.user.name}}<span class="font-weight-light">, {{this.user.class}}
+                    <span style="font-size: 16px;">
+                      <button type="button"
+                        style="background-color: Transparent;border: none;background-repeat:no-repeat;overflow: hidden;outline:none;"
+                        data-toggle="modal" data-target="#editProfileModal">
+                        <i class="ni ni-settings-gear-65"></i>
+                      </button>
+                    </span>
+                  </span>
+                </h3>
+
+              </span></div>
+
+
+            <div class="h6 font-weight-300"><i class="ni location_pin mr-2"></i>{{this.user.rollnumber}}</div>
+            <div class="h6 font-weight-300"><i class="ni location_pin mr-2"></i>{{this.user.year}}</div>
+            <div class="h6 mt-4"><i class="ni business_briefcase-24 mr-2"></i> CSE Student</div>
+            <div><i class="ni education_hat mr-2"></i>THAPAR INSTITUE OF ENGINEERING AND TECHNOLOGY</div>
+          </div>
+          <div class="mt-5 py-5 border-top text-center">
+            <div class="row justify-content-center">
+              <div class="col-lg-9">
+                {{#ifCond attendance '==' -1}}
+                <p>Hey {{this.user.name}}! It appears you are not part a of any class.</mark></p>
+                {{else}}
+                {{#ifCond attendance '<' 75}} <p>Hey {{this.user.name}}! It appears you have {{attendance}}% attendance
+                  which is <mark style="background-color:tomato;">BELOW THE 75% LIMIT.</mark></p>
+                  {{else}}
+                  <p>Hey {{this.user.name}}! It appears you have {{attendance}}% attendance which is <mark
+                      style="background-color:lawngreen;">ABOVE THE 75% LIMIT.</p>
+                  {{/ifCond}}
+                  {{/ifCond}}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Profile photo Modal -->
+<div class="modal fade" id="profilePhotoModal" tabindex="-1" role="dialog" aria-labelledby="profilePhotoModal"
+  aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="" id="exampleModalLabel">Change your profile photo</h3>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-header">
+        1. The filename must be of the format 'YOUR_ROLLNUMBER.jpg'
+        <br>
+        2. This profile photo will be used for face recognition so make sure your face is clearly visible.
+      </div>
+      <div class="modal-body">
+
+        <form method="POST" enctype="multipart/form-data" action="/user/upload">
+          <div class="form-group">
+            <div class="input-group input-group-merge input-group-alternative">
+              <div class="input-group-prepend">
+                <span class="input-group-text"><i class="ni ni-cloud-upload-96"></i></span>
+              </div>
+              <input class="form-control" name="photo" placeholder="photo" type="file">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            <button type="submit" class="btn btn-primary">Save changes</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Edit profile info Modal -->
+<div class="modal fade" id="editProfileModal" tabindex="-1" role="dialog" aria-labelledby="editProfileModal"
+  aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+
+        <h4 class="" id="exampleModalLabel">Change your personal details</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+
+        <form method="POST" action="/user/editUserInfo">
+
+          <div class="form-group">
+            <div class="input-group input-group-merge input-group-alternative mb-3">
+              <div class="input-group-prepend">
+                <span class="input-group-text"><i class="ni ni-circle-08"></i></span>
+              </div>
+              <input class="form-control" name="name" placeholder="Name" type="text" value="{{this.user.name}}"
+                style="{{#if this.user.name}}background-color: rgb(232, 240, 254);{{/if}}">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="input-group input-group-merge input-group-alternative">
+              <div class="input-group-prepend">
+                <span class="input-group-text"><i class="ni ni-books"></i></span>
+              </div>
+              <input class="form-control" name="rollnumber" placeholder="Roll Number" type="text"
+                value="{{this.user.rollnumber}}"
+                style="{{#if this.user.rollnumber}}background-color: rgb(232, 240, 254);{{/if}}">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="input-group input-group-merge input-group-alternative">
+              <div class="input-group-prepend">
+                <span class="input-group-text"><i class="ni ni-hat-3"></i></span>
+              </div>
+              <select style="{{#if this.user.class}}background-color: rgb(232, 240, 254);{{/if}}" class="form-control"
+                name="class">
+                <option>{{this.user.class}}</option>
+                <option>A1</option>
+                <option>A2</option>
+                <option>A3</option>
+                <option>A4</option>
+                <option>B1</option>
+                <option>B2</option>
+                <option>B3</option>
+                <option>B4</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="input-group input-group-merge input-group-alternative">
+              <div class="input-group-prepend">
+                <span class="input-group-text"><i class="ni ni-calendar-grid-58"></i></span>
+              </div>
+              <select style="{{#if this.user.year}}background-color: rgb(232, 240, 254);{{/if}}" class="form-control"
+                name="year">
+                <option>{{this.user.year}}</option>
+                <option>FY</option>
+                <option>SY</option>
+                <option>TY</option>
+                <option>LY</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="text-center">
+            <button type="submit" class="btn btn-primary mt-4">Submit</button>
+          </div>
+        </form>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="deleteProfileModal" tabindex="-1" role="dialog" aria-labelledby="editProfileModal"
+  aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+
+        <h4 class="" id="exampleModalLabel">Are you sure you want to delete your account?</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="text-center">
+          <a href="/user/deleteUser" class="btn btn-danger mt-4">Delete</a>
+        </div>
+
+
+      </div>
+
+    </div>
+  </div>
+</div>
